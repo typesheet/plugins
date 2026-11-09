@@ -1,0 +1,15 @@
+{
+  "name": "typesheet",
+  "displayName": "Typesheet",
+  "version": "1.0.0",
+  "description": "Your sheets on Typesheet in Cursor: the brand for each task, the team's components, and a check of the code and copy before you finish.",
+  "author": { "name": "Typesheet" },
+  "homepage": "https://typesheet.com",
+  "repository": "https://github.com/typesheet/plugins",
+  "license": "MIT",
+  "logo": "assets/typesheet.png",
+  "keywords": ["typesheet", "brand", "design system", "mcp"],
+  "category": "integrations",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
