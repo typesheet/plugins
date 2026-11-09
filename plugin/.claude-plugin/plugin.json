@@ -1,0 +1,17 @@
+{
+  "name": "typesheet",
+  "displayName": "Typesheet",
+  "version": "1.0.0",
+  "description": "Your sheets on Typesheet, in Claude: the brand's colors, fonts, logos, pictures, notes, rules and components for each task, and a check of the code, copy and pictures before you hand them over.",
+  "author": {
+    "name": "Typesheet",
+    "url": "https://typesheet.com"
+  },
+  "homepage": "https://typesheet.com",
+  "repository": "https://github.com/typesheet/plugins",
+  "license": "MIT",
+  "icon": "./assets/typesheet.png",
+  "documentationUrl": "https://typesheet.com/docs/mcp",
+  "privacyPolicyUrl": "https://typesheet.com/privacy",
+  "termsOfServiceUrl": "https://typesheet.com/terms"
+}

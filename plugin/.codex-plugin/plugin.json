@@ -1,0 +1,25 @@
+{
+  "name": "typesheet",
+  "version": "1.0.0",
+  "description": "Your sheets on Typesheet in Codex: the brand for each task, the team's components, and a check of the code, copy and pictures before you finish.",
+  "author": { "name": "Typesheet", "url": "https://typesheet.com" },
+  "homepage": "https://typesheet.com",
+  "repository": "https://github.com/typesheet/plugins",
+  "license": "MIT",
+  "keywords": ["typesheet", "brand", "design system"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Typesheet",
+    "shortDescription": "The visual context sheet for agents.",
+    "longDescription": "Typesheet keeps a brand's colors, fonts, logos, pictures, notes, rules and components on one sheet. Connect your account, and your agent asks it for what each task needs and checks its work against it before handing it over.",
+    "developerName": "Typesheet",
+    "category": "Creativity",
+    "capabilities": ["Brand context for each task", "Checks code, copy and pictures against the brand"],
+    "websiteURL": "https://typesheet.com",
+    "privacyPolicyURL": "https://typesheet.com/privacy",
+    "termsOfServiceURL": "https://typesheet.com/terms",
+    "defaultPrompt": ["Show me my sheets on Typesheet.", "Get a brief from my sheet for the pricing page.", "Check this picture against my sheet."],
+    "logo": "./assets/typesheet.png"
+  }
+}
