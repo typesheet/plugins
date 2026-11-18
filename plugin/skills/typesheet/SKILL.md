@@ -3,7 +3,7 @@ name: typesheet
 description: Use Typesheet whenever you make something that should look or sound like a brand, campaign, film or project the user keeps on Typesheet (a page, a component, copy, a picture, slides or a film), or when they say "on brand", "in our style" or name one of their sheets. Gets the sheet's colors, fonts, logo, pictures, notes, rules and components for the task, and checks the work against the sheet before you hand it over.
 metadata:
   author: Typesheet
-  version: "1.0.0"
+  version: "1.1.0"
   url: https://typesheet.com/docs/mcp
 ---
 
@@ -29,14 +29,16 @@ loaded, ask the user to connect it; don't guess the brand.
    call `get_brand`, then `get_references`.
 3. **Make it with what's there.**
    - Only the sheet's colors, in the roles it gives (the ground, text, the one accent); only its faces.
-   - The logo itself, from `get_asset` (save the file where it says and use its code), never a typed stand-in.
+   - The logo itself, from `get_asset` (save the file where it says and use its code), never a typed stand-in. `list_assets` lists the sheet's logos and fonts, each with what it sits on (a light or dark ground): pick the file made for the ground you're using.
    - For a page or component, the team's components from the brief as they are, and `get_file` for the brand as a project reads it (`design`, `css`, `tailwind`, `tokens` or `fonts`).
    - The pictures and films are for the feel (light, color, framing, pace), not to put in the work.
    - No facts the sheet or the user doesn't give (prices, dates, specs, names): leave a `[TK]`.
 4. **Check before you hand it over.**
    - Code and copy: `check_design` on each file or piece of copy you wrote.
    - Pictures, slides and frames: `check_image` on each one (a public https `url`, or `base64` with its `media_type`), with `purpose` saying what it's for.
+   - A live page (a deploy or a preview, public https): `check_page` with its `url`. It reads what the browser actually draws: its colors, faces and type sizes against the sheet.
    - Fix every finding and check again. Never call the work on brand while one is open.
+   - `check_image` and `check_page` use the sheet's monthly credits. If one says they're used up, check the code and copy with `check_design` instead, and tell the user the picture or page wasn't checked.
 
 ## Sending things to a sheet
 
