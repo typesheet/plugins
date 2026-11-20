@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "typesheet",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Read your Typesheet sheets (colors, fonts, logos, references, notes and code) and check copy, code and pictures against them.",
   "author": {
     "name": "Joseph Cortez",

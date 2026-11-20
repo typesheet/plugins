@@ -41,4 +41,4 @@ See [typesheet.com/docs/mcp](https://typesheet.com/docs/mcp) for every tool.
 - `plugin/`: the plugin itself, for Claude Code (`.claude-plugin/`), Cursor (`.cursor-plugin/`) and Codex (`.codex-plugin/`): the MCP server (`.mcp.json`) and the `typesheet` Skill.
 - `openai/`: the package for ChatGPT's app directory (OpenAI's portable plugin format).
 
-Plans: Pro and Team include monthly credits for Typesheet's own checks of pictures and live pages; reading a sheet over MCP is never counted.
+Plans: every plan (Free, Pro and Team) includes monthly credits for Typesheet's own checks of pictures and live pages; reading a sheet over MCP, and `check_design`, are never counted. A shared sheet's link (`https://typesheet.com/s/…`) works as an MCP server with no sign-in.
