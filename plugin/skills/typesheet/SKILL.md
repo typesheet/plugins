@@ -3,7 +3,7 @@ name: typesheet
 description: Use Typesheet whenever you make something that should look or sound like a brand, campaign, film or project the user keeps on Typesheet (a page, a component, copy, a picture, slides or a film), or when they say "on brand", "in our style" or name one of their sheets. Gets the sheet's colors, fonts, logo, pictures, notes, rules and components for the task, and checks the work against the sheet before you hand it over.
 metadata:
   author: Typesheet
-  version: "1.2.0"
+  version: "1.3.0"
   url: https://typesheet.com/docs/mcp
 ---
 
@@ -46,7 +46,12 @@ loaded, ask the user to connect it; don't guess the brand.
 When the user asks to put a codebase's brand on their sheet, read it for the
 primitives only (a one-line voice, the named brand colors, the font families,
 the logo files, the type scale) and call `push_brand`. For its UI
-components, call `push_components` with each one's files. Both wait for a
+components, call `push_components` with each one's files, and with `repo`
+set to the GitHub repository as owner/name (from `git remote get-url origin`)
+when it's on GitHub: each accepted component then follows that repository,
+updated from its branch whenever it moves, so nobody keeps two versions.
+In a project that is that repository, import components from their files
+(the references say which), never copy them from the sheet. Both wait for a
 person to accept them on Typesheet; say so, with the review link the tool
 returns.
 
