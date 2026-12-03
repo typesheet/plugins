@@ -10,13 +10,16 @@ Published by Joseph Cortez, as an individual. Privacy:
 https://typesheet.com/privacy. Terms: https://typesheet.com/terms. Contact:
 https://typesheet.com/contact.
 
+The listing icon and composer icon (`assets/logo.png`, `assets/icon.png`) are
+the Typesheet logomark (the same drawing as `plugin/assets/typesheet.png`),
+square, 180×180 PNG, which meets the portal's size rules (square, at least
+48×48).
+
 ## TODO before submitting
 
-- `assets/icon.png` (the composer icon) and `assets/logo.png` (the listing
-  logo): not made yet. Export both from the drawn logomark, never redrawn,
-  at the sizes the portal asks for, then remove this line.
 - Set `OPENAI_APPS_CHALLENGE` on the deployment to the token the portal gives,
   so https://typesheet.com/.well-known/openai-apps-challenge answers it.
 - Give the reviewers a sign-in: add their address to `REVIEWER_EMAILS`, run
   `npm run reviewer:password -- <address>`, and send them
   https://typesheet.com/signin/reviewer with the password.
+- Complete OpenAI ID verification; it currently blocks the ChatGPT listing.

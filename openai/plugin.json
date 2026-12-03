@@ -1,24 +1,33 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "typesheet",
-  "version": "1.3.0",
-  "description": "Read your Typesheet sheets (colors, fonts, logos, references, notes and code) and check copy, code and pictures against them.",
+  "version": "1.4.0",
+  "description": "Read your Typesheet sheets (colors, fonts, logos, references, notes and rules) and check copy, code and pictures against them.",
   "author": {
     "name": "Joseph Cortez",
     "email": "hello@typesheet.com",
     "url": "https://typesheet.com/contact"
   },
   "homepage": "https://typesheet.com",
-  "keywords": ["design", "brand", "colors", "fonts", "mcp"],
+  "keywords": [
+    "design",
+    "brand",
+    "colors",
+    "fonts",
+    "mcp"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Typesheet",
         "shortDescription": "Your brand's colors, fonts, logos and references, and a check against them",
-        "longDescription": "Typesheet keeps sheets for your brands and projects: colors, fonts, logos, pictures, notes, rules and code. Connected, ChatGPT can list your sheets, read one whole or cut to a single task, fetch a logo or font file, and check copy, code, a picture or a live page against the sheet, with the reason and the fix for each finding. It can also send changes from a codebase for you to review; nothing on a sheet changes until you accept it.",
+        "longDescription": "Typesheet keeps sheets for your brands and projects: colors, fonts, logos, pictures, notes and rules. Connected, ChatGPT can list your sheets, read one whole or cut to a single task, fetch a logo or font file, and check copy, code, a picture or a live page against the sheet, with the reason and the fix for each finding. It can also send changes from a codebase for you to review; nothing on a sheet changes until you accept it.",
         "developerName": "Joseph Cortez",
         "category": "Productivity",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
         "websiteURL": "https://typesheet.com",
         "privacyPolicyURL": "https://typesheet.com/privacy",
         "termsOfServiceURL": "https://typesheet.com/terms",
