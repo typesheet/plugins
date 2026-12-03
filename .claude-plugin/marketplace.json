@@ -4,7 +4,7 @@
     "name": "Typesheet",
     "url": "https://typesheet.com"
   },
-  "description": "Typesheet is the visual context sheet for agents: your colors, fonts, logos, pictures, notes, rules and components on one sheet, read over MCP before an agent makes anything, and checked against after.",
+  "description": "Typesheet is the visual context sheet for agents: your colors, fonts, logos, pictures, notes and rules on one sheet, read over MCP before an agent makes anything, and checked against after.",
   "plugins": [
     {
       "name": "typesheet",
