@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "typesheet",
-  "version": "1.4.0",
-  "description": "Read your Typesheet sheets (colors, fonts, logos, references, notes and rules) and check copy, code and pictures against them.",
+  "version": "2.0.0",
+  "description": "Read your Typesheet typed sheets (strict column schemas and cited rows), export TypeScript or JSON Schema, and propose schema-validated rows for human review.",
   "author": {
     "name": "Joseph Cortez",
     "email": "hello@typesheet.com",
@@ -10,18 +10,18 @@
   },
   "homepage": "https://typesheet.com",
   "keywords": [
-    "design",
-    "brand",
-    "colors",
-    "fonts",
+    "spreadsheet",
+    "typed data",
+    "schema",
+    "extraction",
     "mcp"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Typesheet",
-        "shortDescription": "Your brand's colors, fonts, logos and references, and a check against them",
-        "longDescription": "Typesheet keeps sheets for your brands and projects: colors, fonts, logos, pictures, notes and rules. Connected, ChatGPT can list your sheets, read one whole or cut to a single task, fetch a logo or font file, and check copy, code, a picture or a live page against the sheet, with the reason and the fix for each finding. It can also send changes from a codebase for you to review; nothing on a sheet changes until you accept it.",
+        "shortDescription": "The strictly typed spreadsheet for agents and operators",
+        "longDescription": "The strictly typed spreadsheet built for agents and operators. Strict schemas, cited extraction, CSV quarantine, MCP, and TypeScript/Zod exports. Connected, ChatGPT can list your typed sheets, read a sheet's strict column schema with its rows and per-cell source citations, filter rows, export TypeScript interfaces or JSON Schema, and propose a new row with citations. Every proposed row is validated against the schema and waits in a review queue; nothing on a sheet changes until you approve it.",
         "developerName": "Joseph Cortez",
         "category": "Productivity",
         "capabilities": [
@@ -32,8 +32,8 @@
         "privacyPolicyURL": "https://typesheet.com/privacy",
         "termsOfServiceURL": "https://typesheet.com/terms",
         "defaultPrompt": [
-          "Use Typesheet to get the brief for a launch post on my brand's sheet.",
-          "Use Typesheet to check this landing page copy against my sheet."
+          "Use Typesheet to list my typed sheets.",
+          "Use Typesheet to propose a row from this invoice, with citations, on my sheet."
         ],
         "brandColor": "#1d1d1f",
         "composerIcon": "./assets/icon.png",

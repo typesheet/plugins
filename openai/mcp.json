@@ -3,7 +3,7 @@
   "mcpServers": {
     "typesheet": {
       "type": "streamable-http",
-      "url": "https://typesheet.com/mcp/sheets",
+      "url": "https://typesheet.com/mcp/tables",
       "extensions": {
         "com.openai": {
           "auth": {

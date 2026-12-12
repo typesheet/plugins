@@ -1,8 +1,8 @@
 {
   "name": "typesheet",
   "displayName": "Typesheet",
-  "version": "1.4.0",
-  "description": "Your sheets on Typesheet in Grok Build: the brand for each task, and a check of the code and copy before you finish.",
+  "version": "2.0.0",
+  "description": "Your typed sheets on Typesheet in Grok Build: strict column schemas, cited rows, schema-validated row proposals for human review, and TypeScript or JSON Schema exports over MCP.",
   "author": {
     "name": "Typesheet"
   },
@@ -12,8 +12,8 @@
   "logo": "assets/typesheet.png",
   "keywords": [
     "typesheet",
-    "brand",
-    "design system",
+    "spreadsheet",
+    "typed data",
     "mcp"
   ],
   "category": "integrations",

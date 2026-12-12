@@ -1,7 +1,7 @@
 {
   "name": "typesheet",
-  "version": "1.4.0",
-  "description": "Your sheets on Typesheet in Codex: the brand for each task, and a check of the code, copy and pictures before you finish.",
+  "version": "2.0.0",
+  "description": "Your typed sheets on Typesheet in Codex: strict column schemas, cited rows, schema-validated row proposals for human review, and TypeScript or JSON Schema exports over MCP.",
   "author": {
     "name": "Typesheet",
     "url": "https://typesheet.com"
@@ -11,28 +11,29 @@
   "license": "MIT",
   "keywords": [
     "typesheet",
-    "brand",
-    "design system"
+    "spreadsheet",
+    "typed data",
+    "mcp"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Typesheet",
-    "shortDescription": "The visual context sheet for agents.",
-    "longDescription": "Typesheet keeps a brand's colors, fonts, logos, pictures, notes and rules on one sheet. Connect your account, and your agent asks it for what each task needs and checks its work against it before handing it over.",
+    "shortDescription": "The strictly typed spreadsheet for agents and operators.",
+    "longDescription": "The strictly typed spreadsheet built for agents and operators. Strict schemas, cited extraction, CSV quarantine, MCP, and TypeScript/Zod exports. Connect your account, and your agent lists your typed sheets, reads their column schemas and cited rows, exports TypeScript or JSON Schema, and proposes new rows that are checked against the schema and wait for your approval.",
     "developerName": "Typesheet",
-    "category": "Creativity",
+    "category": "Productivity",
     "capabilities": [
-      "Brand context for each task",
-      "Checks code, copy and pictures against the brand"
+      "Read typed sheets, schemas and cited rows",
+      "Propose schema-validated rows for human review"
     ],
     "websiteURL": "https://typesheet.com",
     "privacyPolicyURL": "https://typesheet.com/privacy",
     "termsOfServiceURL": "https://typesheet.com/terms",
     "defaultPrompt": [
-      "Show me my sheets on Typesheet.",
-      "Get a brief from my sheet for the pricing page.",
-      "Check this picture against my sheet."
+      "Show me my typed sheets on Typesheet.",
+      "Export TypeScript types for my deal pipeline sheet.",
+      "Propose a row from this document, with citations, on my Typesheet sheet."
     ],
     "logo": "./assets/typesheet.png"
   }
