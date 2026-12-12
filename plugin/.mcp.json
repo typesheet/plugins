@@ -2,7 +2,7 @@
   "mcpServers": {
     "typesheet": {
       "type": "http",
-      "url": "https://typesheet.com/mcp/sheets"
+      "url": "https://typesheet.com/mcp/tables"
     }
   }
 }
