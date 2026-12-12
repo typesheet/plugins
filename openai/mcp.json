@@ -8,6 +8,8 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://typesheet.com/oauth/authorize",
+            "tokenUrl": "https://typesheet.com/oauth/token",
             "client": {
               "mode": "cimd"
             }

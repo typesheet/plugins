@@ -26,8 +26,9 @@ cd openai && zip -r -X ../typesheet-openai-plugin.zip plugin.json mcp.json asset
 
 ## TODO before submitting
 
-- Set `OPENAI_APPS_CHALLENGE` on the deployment to the token the portal gives,
-  so https://typesheet.com/.well-known/openai-apps-challenge answers it.
+- The portal's domain token is served from `public/.well-known/openai-apps-challenge`
+  in the main repo at https://typesheet.com/.well-known/openai-apps-challenge.
+- Add `review.demo_recording_url` (a reviewer-accessible video) to `plugin.json`.
 - Give the reviewers a sign-in: add their address to `REVIEWER_EMAILS`, run
   `npm run reviewer:password -- <address>`, and send them
   https://typesheet.com/signin/reviewer with the password.

@@ -20,7 +20,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Typesheet",
-        "shortDescription": "The strictly typed spreadsheet for agents and operators",
+        "shortDescription": "Typed sheets for AI agents",
         "longDescription": "The strictly typed spreadsheet built for agents and operators. Strict schemas, cited extraction, CSV quarantine, MCP, and TypeScript/Zod exports. Connected, ChatGPT can list your typed sheets, read a sheet's strict column schema with its rows and per-cell source citations, filter rows, export TypeScript interfaces or JSON Schema, and propose a new row with citations. Every proposed row is validated against the schema and waits in a review queue; nothing on a sheet changes until you approve it.",
         "developerName": "Joseph Cortez",
         "category": "Productivity",
@@ -29,6 +29,7 @@
           "Write"
         ],
         "websiteURL": "https://typesheet.com",
+        "supportURL": "https://typesheet.com/contact",
         "privacyPolicyURL": "https://typesheet.com/privacy",
         "termsOfServiceURL": "https://typesheet.com/terms",
         "defaultPrompt": [
@@ -38,6 +39,61 @@
         "brandColor": "#1d1d1f",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the account's typed sheets",
+              "prompt": "Use Typesheet to list my typed sheets.",
+              "tools_triggered": "list_tables",
+              "expected_behavior": "Lists each typed sheet in the test account (including Deal Diligence Matrix) with its slug, column count, row count and pending proposals."
+            },
+            {
+              "description": "Read a sheet's schema and rows",
+              "prompt": "Show me the columns and rows of my Deal Diligence Matrix on Typesheet.",
+              "tools_triggered": "list_tables, get_table",
+              "expected_behavior": "Finds the sheet's slug, then returns its strict column schema (Company, Stage, ARR, YoY Growth, Gross Margin, Memo Date, IC Ready) with the rows, their citations, and the pending proposal count."
+            },
+            {
+              "description": "Filter rows by a column value",
+              "prompt": "On Typesheet, which companies in my Deal Diligence Matrix are at the Series B stage?",
+              "tools_triggered": "list_tables, query_rows",
+              "expected_behavior": "Filters the sheet's rows where Stage equals Series B and returns only those rows, or says no rows matched."
+            },
+            {
+              "description": "Export TypeScript types",
+              "prompt": "Export TypeScript types for my Deal Diligence Matrix from Typesheet.",
+              "tools_triggered": "list_tables, export_types",
+              "expected_behavior": "Returns a zero-dependency TypeScript interface generated from the sheet's columns, with each column's type."
+            },
+            {
+              "description": "Propose a cited row for human review",
+              "prompt": "Add Acme Robotics to my Deal Diligence Matrix on Typesheet: Series A, ARR $4,200,000, 85% YoY growth, from the Acme memo, page 2.",
+              "tools_triggered": "list_tables, get_table, propose_row",
+              "expected_behavior": "Validates the row against the sheet's schema and queues it as a pending proposal with a citation to the memo; replies with the review link and does not claim the row is live until a person approves it."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General arithmetic unrelated to the user's sheets",
+              "prompt": "What is 17% of 2,340?"
+            },
+            {
+              "description": "Weather question unrelated to Typesheet",
+              "prompt": "What's the weather in Chicago this weekend?"
+            },
+            {
+              "description": "Creative writing unrelated to Typesheet",
+              "prompt": "Write a short poem about autumn leaves."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Typesheet does not sell products or process payments in ChatGPT."
+      },
+      "publication": {
+        "release_notes": "2.0.0: Typesheet is now a strictly typed spreadsheet. Connects to https://typesheet.com/mcp/tables with list_tables, get_table, query_rows, export_types and propose_row; agent writes are schema-validated proposals that wait for human approval."
       }
     }
   }
