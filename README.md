@@ -1,5 +1,7 @@
 # Typesheet — MCP Plugins, Agent Skill & Zero-Dependency CLI
 
+[![Typesheet MCP connector](https://glama.ai/mcp/connectors/com.typesheet/typesheet/badges/score.svg)](https://glama.ai/mcp/connectors/com.typesheet/typesheet)
+
 [Typesheet](https://typesheet.com) is the strictly typed spreadsheet built for agents and operators.
 
 Every column enforces a real data type (`Currency`, `Percent`, `Number`, `Date`, `Select`, `URL`, `Email`, `Phone`, `Boolean`, `Text`), optional declarative constraints (`unique`, `min`/`max`, `regex`, `default`), and pure computed formulas (`=ROUND(({actual} - {budget}) / {budget} * 100, 1)`). Agents connect over MCP (`https://typesheet.com/mcp/tables`, OAuth 2.1 with PKCE) to query sheets and stage source-cited row proposals for one-click human approval, and every sheet compiles to zero-dependency **TypeScript**, **Zod**, **PostgreSQL `CREATE TABLE`**, **Python Pydantic v2**, **JSON Schema**, and **CSV**.
