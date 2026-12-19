@@ -1,0 +1,41 @@
+{
+  "name": "typesheet",
+  "version": "2.1.0",
+  "description": "Zero-dependency schema generator, CSV/Excel quarantine validator, and MCP plugins for Typesheet.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://typesheet.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/typesheet/plugins.git"
+  },
+  "bin": {
+    "typesheet": "./bin/typesheet.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "skills",
+    "plugin",
+    ".mcp.json",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "typesheet",
+    "mcp",
+    "spreadsheet",
+    "csv",
+    "xlsx",
+    "zod",
+    "typescript",
+    "postgresql",
+    "pydantic",
+    "schema",
+    "agent-skills"
+  ]
+}

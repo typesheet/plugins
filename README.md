@@ -1,61 +1,167 @@
-# Typesheet plugins
+# Typesheet — MCP Plugins, Agent Skill & Zero-Dependency CLI
 
-Typesheet is the strictly typed spreadsheet built for agents and operators.
-Strict schemas, cited extraction, CSV quarantine, MCP, and TypeScript/Zod
-exports. This plugin connects your typed sheets to your agent over MCP
-(`https://typesheet.com/mcp/tables`, signed in with your Typesheet account)
-and adds the `typesheet` Skill, which tells it to read a sheet's schema before
-it uses the data and to propose rows, with citations, for you to approve.
+[Typesheet](https://typesheet.com) is the strictly typed spreadsheet built for agents and operators.
 
-## Install
+Every column enforces a real data type (`Currency`, `Percent`, `Number`, `Date`, `Select`, `URL`, `Email`, `Phone`, `Boolean`, `Text`), optional declarative constraints (`unique`, `min`/`max`, `regex`, `default`), and pure computed formulas (`=ROUND(({actual} - {budget}) / {budget} * 100, 1)`). Agents connect over MCP (`https://typesheet.com/mcp/tables`, OAuth 2.1 with PKCE) to query sheets and stage source-cited row proposals for one-click human approval, and every sheet compiles to zero-dependency **TypeScript**, **Zod**, **PostgreSQL `CREATE TABLE`**, **Python Pydantic v2**, **JSON Schema**, and **CSV**.
+
+- **Try live in browser (no account):** [typesheet.com/try](https://typesheet.com/try)
+- **Free browser schema tools:** [CSV to Zod](https://typesheet.com/tools/csv-to-zod) · [Excel to PostgreSQL](https://typesheet.com/tools/excel-to-sql) · [CSV to Pydantic](https://typesheet.com/tools/csv-to-pydantic) · [CSV Validator](https://typesheet.com/tools/csv-validator)
+- **MCP Server Docs:** [typesheet.com/docs/mcp](https://typesheet.com/docs/mcp)
+
+---
+
+## 1-Click MCP & Skill Setup
+
+- **[Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=typesheet&config=eyJ1cmwiOiJodHRwczovL3R5cGVzaGVldC5jb20vbWNwL3RhYmxlcyJ9)** · **[Add to VS Code](vscode:mcp/install?%7B%22name%22%3A%22typesheet%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ftypesheet.com%2Fmcp%2Ftables%22%7D)**
+
+**Agent Skill (`skills.sh` — Cursor, Claude Code, Codex, Windsurf, Antigravity)**
+
+```sh
+npx skills add typesheet/plugins
+```
 
 **Claude Code**
 
 ```sh
+claude mcp add --transport http --scope user typesheet https://typesheet.com/mcp/tables
+# Or install the full Claude Code plugin + skill:
 claude plugin marketplace add typesheet/plugins
 claude plugin install typesheet@typesheet
 ```
 
-Then start a session and run `/mcp` to sign in.
+**Codex**
 
-**Claude (desktop and web):** Settings, Connectors, Add custom connector:
-`https://typesheet.com/mcp/tables`.
+```sh
+codex mcp add typesheet --url https://typesheet.com/mcp/tables
+codex mcp login typesheet
+```
 
-**Grok Build:** copy the `plugin` folder to `~/.cursor/plugins/local/typesheet`,
-reload the window, and sign in to Typesheet from Grok Build's MCP settings.
+**Claude Desktop / Web & ChatGPT**
 
-**Codex:** add the plugin from the `plugin` folder, then sign in when asked
-(`codex mcp login typesheet`).
+Add `https://typesheet.com/mcp/tables` under **Settings → Connectors** and complete OAuth 2.1 sign-in when prompted.
 
-**ChatGPT:** until Typesheet is in ChatGPT's app directory, Settings,
-Connectors, create one with `https://typesheet.com/mcp/tables` (developer mode
-on). The package for the directory is in [`openai/`](openai/).
+**Any MCP client (`mcp.json`)**
 
-**Antigravity:** add `"typesheet": { "serverUrl": "https://typesheet.com/mcp/tables" }`
-under `mcpServers` in `~/.gemini/config/mcp_config.json`, then choose
-Authenticate beside it under MCP Servers.
+```json
+{
+  "mcpServers": {
+    "typesheet": {
+      "url": "https://typesheet.com/mcp/tables"
+    }
+  }
+}
+```
 
-**Any other MCP client:** add `https://typesheet.com/mcp/tables` as a remote
-server; it signs in with OAuth.
+---
 
-## Tools
+## Before & After: Why Typed Spreadsheets Matter
 
-- `list_tables`: every typed sheet in the workspace, with its slug, column count, row count and pending proposals.
-- `get_table`: a sheet's strict column schema, its rows with formatted values and citations, and pending proposals.
-- `query_rows`: filter a sheet's rows by text, or by an exact column value.
-- `export_types`: zero-dependency TypeScript interfaces or JSON Schema for a sheet.
-- `propose_row`: validate a new row against the sheet's schema and queue it, with optional per-cell citations, for human approval. Invalid types are rejected immediately.
+Drop a real-world CSV or `.xlsx` workbook onto Typesheet or run the zero-dependency CLI:
 
-Zod and CSV exports are in the Typesheet app. See
-[typesheet.com/docs/mcp](https://typesheet.com/docs/mcp) for more.
+**Input (`pipeline.csv` — note the broken 4th row):**
 
-## What's here
+```csv
+Company,Stage,ARR,YoY Growth,Contact Email,Close Date
+Meridian,Series B,$14800000,138%,ops@meridian.io,2026-11-18
+Northstar,Growth,$31200000,74%,fin@northstar.com,2026-12-01
+Kestrel,Series A,$4200000,215%,ceo@kestrel.dev,2026-12-08
+Broken Co,Seed,roughly 10m,110%,not-an-email,2026-02-30
+```
 
-- `.claude-plugin/marketplace.json`: the marketplace Claude Code adds (`typesheet/plugins`).
-- `plugin/`: the plugin itself, for Claude Code (`.claude-plugin/`), Grok Build (`.cursor-plugin/`) and Codex (`.codex-plugin/`): the MCP server (`.mcp.json`) and the `typesheet` Skill.
-- `openai/`: the package for ChatGPT's app directory (OpenAI's portable plugin format).
+**Quarantine check (`npx github:typesheet/plugins check pipeline.csv`):**
 
-Plans: Team is $250 a month for up to 5 editors, with a 14-day free trial (no
-card). Organization plans start at $2,000 a month, billed annually, with
-SSO/SAML, audit trails and dedicated onboarding. See
-[typesheet.com/pricing](https://typesheet.com/pricing).
+```text
+Validation: 3 valid, 1 quarantined
+
+Quarantined rows:
+  Row 5: arr: ARR expects a currency amount. (got "roughly 10m");
+         contact_email: Contact Email expects a valid email address. (got "not-an-email");
+         close_date: Close Date expects a real date (YYYY-MM-DD). (got "2026-02-30")
+```
+
+**Generated Zod & PostgreSQL DDL (`npx github:typesheet/plugins codegen pipeline.csv --format zod` / `sql`):**
+
+```ts
+// Generated by Typesheet
+import { z } from "zod"
+
+export const PipelineSchema = z.object({
+  company: z.string().min(1),
+  stage: z.string().min(1),
+  arr: z.number(),
+  yoy_growth: z.number(),
+  contact_email: z.string().email(),
+  close_date: z.string().date(),
+})
+
+export type PipelineRow = z.infer<typeof PipelineSchema>
+```
+
+```sql
+create table if not exists "pipeline" (
+  "id" text primary key,
+  "company" text not null,
+  "stage" text not null,
+  "arr" numeric(18, 2) not null,
+  "yoy_growth" numeric(18, 2) not null,
+  "contact_email" text not null unique,
+  "close_date" date not null,
+  "created_at" timestamptz not null default now()
+);
+```
+
+---
+
+## Zero-Dependency Local CLI (`npx`)
+
+Run Typesheet's pure schema inference, `.xlsx` reader, formula evaluator, and quarantine engine locally on Node 18+ with zero external npm dependencies:
+
+```sh
+# Generate Zod, TypeScript, PostgreSQL DDL, Python Pydantic v2, or JSON Schema
+npx github:typesheet/plugins codegen pipeline.csv --format zod
+npx github:typesheet/plugins codegen contracts.xlsx --format sql
+npx github:typesheet/plugins codegen evals.json --format py
+
+# Validate a CSV, TSV, Excel (.xlsx), or JSON file in CI (exits 1 if rows quarantine)
+npx github:typesheet/plugins check onboarding.csv --clean-out onboarding.clean.csv
+
+# Pull live code contracts or rows from a Typesheet workspace
+TYPESHEET_API_KEY=ts_live_... npx github:typesheet/plugins pull deal-diligence --format zod
+```
+
+---
+
+## MCP Tools (`https://typesheet.com/mcp/tables`)
+
+| Tool | What it does |
+| --- | --- |
+| `list_tables` | Lists every typed sheet in the workspace with slug, column count, row count, and pending proposals. |
+| `create_table` | Creates a typed sheet from 12 starter templates or custom typed columns, constraints, and computed formulas. |
+| `alter_table` | Updates a sheet's title, description, or typed columns, constraints, and formulas. |
+| `get_table` | Returns full column schema, approved rows with `row_id`s and per-cell citations, and pending proposals. |
+| `query_rows` | Filters rows with structured `where` clauses (`eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `contains`, `empty`, `not_empty`), sorts, and computes `sum`, `avg`, `min`, `max`, and `filledPct`. |
+| `search` / `fetch` | Searches across all workspace sheets and fetches full cited records by ID (ChatGPT connector compatible). |
+| `propose_row` | Validates a single row against strict types & constraints and stages it with per-cell citations for human approval. |
+| `propose_rows` | Validates up to 50 rows in one batch, staging clean rows and quarantining invalid rows with exact column findings. |
+| `propose_update` | Validates partial cell updates for an existing `row_id` and stages an inline `old -> new` diff. |
+| `export_types` | Exports zero-dependency `ts`, `zod`, `json`, `sql` (PostgreSQL DDL), `py` (Python Pydantic v2), or `csv`. |
+
+---
+
+## Repository Layout
+
+- `.mcp.json` & `server.json`: Root MCP server and Official MCP Registry manifests (`https://typesheet.com/mcp/tables`).
+- `skills/typesheet/SKILL.md`: Agent Skill for `skills.sh` (`npx skills add typesheet/plugins`).
+- `bin/typesheet.mjs` & `lib/`: Zero-dependency CLI (`codegen`, `check`, `pull`, `connect`).
+- `.claude-plugin/marketplace.json` & `plugin/`: Claude Code, Cursor / Grok Build (`.cursor-plugin/`), and Codex (`.codex-plugin/`) packages.
+- `openai/`: Portable ChatGPT App Directory package (`plugin.json`, `mcp.json`, icons).
+
+---
+
+## Plans
+
+- **Free ($0 forever):** up to 3 typed sheets, 250 rows/sheet, computed formulas, live 11-tool MCP server, CSV/Excel/JSON quarantine, public published links, and all 6 developer code exports.
+- **Pro ($19/month):** up to 100 typed sheets, 10,000 rows/sheet, multi-row cited PDF extraction, workspace REST API keys (`ts_live_…`), 1 editor, unlimited free viewers.
+- **Team ($199/month):** up to 5 editors + unlimited viewers, shareable external intake portals (`/intake/<shareId>`), HMAC-SHA256 signed approval webhooks, and audit logs (14-day trial on new accounts).
+
+See [typesheet.com/pricing](https://typesheet.com/pricing).

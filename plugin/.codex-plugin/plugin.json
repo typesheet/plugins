@@ -1,7 +1,7 @@
 {
   "name": "typesheet",
-  "version": "2.0.0",
-  "description": "Your typed sheets on Typesheet in Codex: strict column schemas, cited rows, schema-validated row proposals for human review, and TypeScript or JSON Schema exports over MCP.",
+  "version": "2.1.0",
+  "description": "Strictly typed spreadsheets over MCP: 10 column types, constraints, computed formulas, cited row proposals with human diff approval, and TypeScript, Zod, PostgreSQL DDL, Python Pydantic, JSON Schema, and CSV exports.",
   "author": {
     "name": "Typesheet",
     "url": "https://typesheet.com"
@@ -13,6 +13,9 @@
     "typesheet",
     "spreadsheet",
     "typed data",
+    "zod",
+    "postgresql",
+    "pydantic",
     "mcp"
   ],
   "skills": "./skills/",
@@ -20,20 +23,22 @@
   "interface": {
     "displayName": "Typesheet",
     "shortDescription": "The strictly typed spreadsheet for agents and operators.",
-    "longDescription": "The strictly typed spreadsheet built for agents and operators. Strict schemas, cited extraction, CSV quarantine, MCP, and TypeScript/Zod exports. Connect your account, and your agent lists your typed sheets, reads their column schemas and cited rows, exports TypeScript or JSON Schema, and proposes new rows that are checked against the schema and wait for your approval.",
+    "longDescription": "The strictly typed spreadsheet built for agents and operators. 10 strict column types, declarative constraints, computed formulas, cited PDF extraction, CSV/Excel quarantine, 11-tool MCP server, and TypeScript, Zod, PostgreSQL DDL, Python Pydantic, JSON Schema, and CSV exports. Every agent write stages as a reviewable diff for human approval.",
     "developerName": "Typesheet",
     "category": "Productivity",
     "capabilities": [
-      "Read typed sheets, schemas and cited rows",
-      "Propose schema-validated rows for human review"
+      "Query typed sheets, schemas, aggregations, and cited rows",
+      "Create or alter typed column schemas and computed formulas",
+      "Propose schema-validated rows and updates for human diff review",
+      "Export TypeScript, Zod, PostgreSQL DDL, Python Pydantic, JSON Schema, and CSV"
     ],
     "websiteURL": "https://typesheet.com",
     "privacyPolicyURL": "https://typesheet.com/privacy",
     "termsOfServiceURL": "https://typesheet.com/terms",
     "defaultPrompt": [
       "Show me my typed sheets on Typesheet.",
-      "Export TypeScript types for my deal pipeline sheet.",
-      "Propose a row from this document, with citations, on my Typesheet sheet."
+      "Export Zod and PostgreSQL DDL schemas for my deal diligence sheet.",
+      "Propose cited rows from this PDF onto my Typesheet sheet."
     ],
     "logo": "./assets/typesheet.png"
   }

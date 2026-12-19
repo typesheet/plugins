@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "typesheet",
-  "version": "2.0.0",
-  "description": "Read your Typesheet typed sheets (strict column schemas and cited rows), export TypeScript or JSON Schema, and propose schema-validated rows for human review.",
+  "version": "2.1.0",
+  "description": "Query your Typesheet typed spreadsheets, create or alter column schemas and formulas, export TypeScript, Zod, PostgreSQL DDL, or Python Pydantic, and propose cited rows for human review.",
   "author": {
     "name": "Joseph Cortez",
     "email": "hello@typesheet.com",
@@ -13,6 +13,9 @@
     "spreadsheet",
     "typed data",
     "schema",
+    "zod",
+    "postgresql",
+    "pydantic",
     "extraction",
     "mcp"
   ],
@@ -20,8 +23,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Typesheet",
-        "shortDescription": "Typed sheets for AI agents",
-        "longDescription": "The strictly typed spreadsheet built for agents and operators. Strict schemas, cited extraction, CSV quarantine, MCP, and TypeScript/Zod exports. Connected, ChatGPT can list your typed sheets, read a sheet's strict column schema with its rows and per-cell source citations, filter rows, export TypeScript interfaces or JSON Schema, and propose a new row with citations. Every proposed row is validated against the schema and waits in a review queue; nothing on a sheet changes until you approve it.",
+        "shortDescription": "Typed spreadsheets for agents",
+        "longDescription": "The strictly typed spreadsheet built for agents and operators. Every column enforces a real type, optional unique/min/max/regex constraints, and computed formulas. ChatGPT can list and search your typed sheets, create or alter tables, run structured filter and aggregation queries, export TypeScript, Zod, PostgreSQL DDL, Python Pydantic, JSON Schema, or CSV, and propose cited rows or cell updates that wait in a review queue for your approval.",
         "developerName": "Joseph Cortez",
         "category": "Productivity",
         "capabilities": [
@@ -34,7 +37,7 @@
         "termsOfServiceURL": "https://typesheet.com/terms",
         "defaultPrompt": [
           "Use Typesheet to list my typed sheets.",
-          "Use Typesheet to propose a row from this invoice, with citations, on my sheet."
+          "Use Typesheet to propose a cited row from this invoice onto my sheet."
         ],
         "brandColor": "#1d1d1f",
         "composerIcon": "./assets/icon.png",
@@ -56,16 +59,16 @@
               "expected_behavior": "Finds the sheet's slug, then returns its strict column schema (Company, Stage, ARR, YoY Growth, Gross Margin, Memo Date, IC Ready) with the rows, their citations, and the pending proposal count."
             },
             {
-              "description": "Filter rows by a column value",
-              "prompt": "On Typesheet, which companies in my Deal Diligence Matrix are at the Series B stage?",
+              "description": "Filter and aggregate rows",
+              "prompt": "On Typesheet, which companies in my Deal Diligence Matrix are at the Series B stage, and what is their total ARR?",
               "tools_triggered": "list_tables, query_rows",
-              "expected_behavior": "Filters the sheet's rows where Stage equals Series B and returns only those rows, or says no rows matched."
+              "expected_behavior": "Filters the sheet's rows where Stage equals Series B with aggregations and returns matching rows and summed ARR."
             },
             {
-              "description": "Export TypeScript types",
-              "prompt": "Export TypeScript types for my Deal Diligence Matrix from Typesheet.",
+              "description": "Export Zod or PostgreSQL DDL types",
+              "prompt": "Export a Zod schema for my Deal Diligence Matrix from Typesheet.",
               "tools_triggered": "list_tables, export_types",
-              "expected_behavior": "Returns a zero-dependency TypeScript interface generated from the sheet's columns, with each column's type."
+              "expected_behavior": "Returns a zero-dependency Zod schema generated from the sheet's typed columns and constraints."
             },
             {
               "description": "Propose a cited row for human review",
@@ -93,7 +96,7 @@
         "commerce_description": "Typesheet does not sell products or process payments in ChatGPT."
       },
       "publication": {
-        "release_notes": "2.0.0: Typesheet is now a strictly typed spreadsheet. Connects to https://typesheet.com/mcp/tables with list_tables, get_table, query_rows, export_types and propose_row; agent writes are schema-validated proposals that wait for human approval."
+        "release_notes": "2.1.0: Adds 11-tool MCP coverage (create_table, alter_table, structured query_rows aggregations, search/fetch, batch propose_rows, propose_update) plus Zod, PostgreSQL DDL, Python Pydantic v2, TypeScript, JSON Schema, and CSV exports."
       }
     }
   }

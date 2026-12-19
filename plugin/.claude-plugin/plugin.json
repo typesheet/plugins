@@ -1,8 +1,8 @@
 {
   "name": "typesheet",
   "displayName": "Typesheet",
-  "version": "2.0.0",
-  "description": "Your typed sheets on Typesheet, in Claude: strict column schemas, cited rows, schema-validated row proposals for human review, and TypeScript or JSON Schema exports over MCP.",
+  "version": "2.1.0",
+  "description": "Strictly typed spreadsheets over MCP: 10 column types, constraints, computed formulas, cited row proposals with human diff approval, and TypeScript, Zod, PostgreSQL DDL, Python Pydantic, JSON Schema, and CSV exports.",
   "author": {
     "name": "Typesheet",
     "url": "https://typesheet.com"
