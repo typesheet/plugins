@@ -155,7 +155,7 @@ TYPESHEET_API_KEY=ts_live_... npx github:typesheet/plugins pull deal-diligence -
 - `.mcp.json` & `server.json`: Root MCP server and Official MCP Registry manifests (`https://typesheet.com/mcp/tables`).
 - `skills/typesheet/SKILL.md`: Agent Skill for `skills.sh` (`npx skills add typesheet/plugins`).
 - `bin/typesheet.mjs` & `lib/`: Zero-dependency CLI (`codegen`, `check`, `pull`, `connect`).
-- `.claude-plugin/marketplace.json` & `plugin/`: Claude Code, Cursor / Grok Build (`.cursor-plugin/`), and Codex (`.codex-plugin/`) packages.
+- `.claude-plugin/`, `.cursor-plugin/`, `.grok-plugin/`, `.agents/plugins/`, `assets/` & `plugin/`: Marketplace and plugin packages for Claude Code, Cursor, Grok Build, and Codex.
 - `openai/`: Portable ChatGPT App Directory package (`plugin.json`, `mcp.json`, icons).
 
 ---

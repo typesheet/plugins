@@ -4,7 +4,7 @@
     "name": "Typesheet",
     "url": "https://typesheet.com"
   },
-  "description": "The strictly typed spreadsheet built for agents and operators. Strict schemas, cited extraction, CSV quarantine, MCP, and TypeScript/Zod exports.",
+  "description": "The strictly typed spreadsheet built for agents and operators. Strict schemas, formulas, cited extraction, CSV quarantine, MCP, and TypeScript/Zod/SQL/Pydantic exports.",
   "plugins": [
     {
       "name": "typesheet",
