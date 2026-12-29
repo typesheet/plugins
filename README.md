@@ -162,8 +162,8 @@ TYPESHEET_API_KEY=ts_live_... npx github:typesheet/plugins pull deal-diligence -
 
 ## Plans
 
-- **Free ($0 forever):** up to 3 typed sheets, 250 rows/sheet, computed formulas, live 11-tool MCP server, CSV/Excel/JSON quarantine, public published links, and all 6 developer code exports.
-- **Pro ($19/month):** up to 100 typed sheets, 10,000 rows/sheet, multi-row cited PDF extraction, workspace REST API keys (`ts_live_…`), 1 editor, unlimited free viewers.
-- **Team ($199/month):** up to 5 editors + unlimited viewers, shareable external intake portals (`/intake/<shareId>`), HMAC-SHA256 signed approval webhooks, and audit logs (14-day trial on new accounts).
+- **Free ($0 forever):** up to 2 typed sheets, 100 rows/sheet, 1 test intake link (3 uploads), 15 MCP agent runs/mo, 51 formulas, goal-seek, and code/.xlsx exports.
+- **Pro ($19/mo, 7-day trial):** 100 sheets, 10,000 rows/sheet, 500 cited PDF/image/Word extraction credits/mo, 3 active intake portals (unlimited uploads & alerts), high-volume 14-tool MCP, REST API keys, and signed webhooks.
+- **Team ($199/mo):** unlimited sheets, unlimited white-label intake portals, up to 5 editors + free viewers, 50+ GB storage, and CSV audit logs.
 
 See [typesheet.com/pricing](https://typesheet.com/pricing).
